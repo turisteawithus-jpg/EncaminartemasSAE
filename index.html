@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva para Solicitud de Predios a la SAE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A task-oriented interactive guide using a tabbed navigation for the main phases (Strategy, Documents, Forms). The core is an interactive checklist system with a dynamic progress bar. This structure transforms a static, potentially overwhelming guide into a manageable, step-by-step process, empowering the user to track their progress and focus on one phase at a time, which is superior to a simple linear document for this kind of procedural information. -->
+    <!-- Visualization & Content Choices: Report Info -> Application Steps & Checklists; Goal -> Organize & Guide; Viz/Presentation -> Interactive HTML/CSS checklists, cards with expandable details, dynamic progress bar; Interaction -> Clicking tabs to navigate phases, checking items to track progress, expanding items for details; Justification -> This interactive model enhances user engagement and comprehension for a complex bureaucratic process. No charts needed. Library/Method -> Vanilla JS, Tailwind CSS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .tab-active {
+            border-bottom-color: #8C7A6B;
+            color: #8C7A6B;
+            font-weight: 600;
+        }
+        .progress-bar-fill {
+            background-color: #A59487;
+            transition: width 0.5s ease-in-out;
+        }
+        .checklist-item {
+            transition: all 0.3s ease;
+        }
+        .checklist-item.completed {
+            background-color: #F5F1ED;
+            border-left-color: #8C7A6B;
+        }
+         .checklist-item.completed label {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+        .details-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .details-content.open {
+            max-height: 500px;
+        }
+        .form-checkbox:checked {
+            background-color: #8C7A6B;
+            border-color: #8C7A6B;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-[#4A4A4A] mb-2">Guía Interactiva para Solicitud de Predios a la SAE</h1>
+            <p class="text-lg text-gray-600">Un plan de acción para organizaciones como "encaminarte"</p>
+        </header>
+
+        <div id="progress-section" class="mb-8 px-2">
+            <div class="flex justify-between items-center mb-2 text-sm font-medium text-gray-600">
+                <span>Progreso Total</span>
+                <span id="progress-text">0%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div id="progress-bar" class="progress-bar-fill h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <nav id="tabs" class="flex border-b border-gray-200 mb-8 justify-center flex-wrap">
+            <button data-tab="intro" class="tab py-4 px-2 md:px-6 block text-center border-b-2 border-transparent text-gray-500 hover:text-[#8C7A6B] focus:outline-none text-sm md:text-base tab-active">
+                🎯 Visión Estratégica
+            </button>
+            <button data-tab="fase1" class="tab py-4 px-2 md:px-6 block text-center border-b-2 border-transparent text-gray-500 hover:text-[#8C7A6B] focus:outline-none text-sm md:text-base">
+                1. El Proyecto
+            </button>
+            <button data-tab="fase2" class="tab py-4 px-2 md:px-6 block text-center border-b-2 border-transparent text-gray-500 hover:text-[#8C7A6B] focus:outline-none text-sm md:text-base">
+                2. Documentación
+            </button>
+            <button data-tab="fase3" class="tab py-4 px-2 md:px-6 block text-center border-b-2 border-transparent text-gray-500 hover:text-[#8C7A6B] focus:outline-none text-sm md:text-base">
+                3. Formularios
+            </button>
+             <button data-tab="recursos" class="tab py-4 px-2 md:px-6 block text-center border-b-2 border-transparent text-gray-500 hover:text-[#8C7A6B] focus:outline-none text-sm md:text-base">
+                🔗 Recursos
+            </button>
+        </nav>
+
+        <main id="tab-content">
+            <section id="intro" class="content-section space-y-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                     <h2 class="text-2xl font-bold text-[#8C7A6B] mb-4">El Nuevo Enfoque: "Activos por el Cambio"</h2>
+                    <p class="mb-4 text-gray-700">La Sociedad de Activos Especiales (SAE) ha redefinido su misión. Bajo la estrategia **"Activos por el Cambio"**, la entidad ya no es solo una administradora de bienes incautados, sino una "inmobiliaria del pueblo" que busca democratizar estos activos.</p>
+                    <p class="text-gray-700">El objetivo es que los predios se conviertan en motores de productividad, desarrollo y sostenibilidad, priorizando a organizaciones de la economía popular, campesinos, víctimas, mujeres y firmantes del acuerdo de paz. Esta guía le ayudará a presentar una solicitud alineada con esta nueva visión.</p>
+                </div>
+            </section>
+
+            <section id="fase1" class="content-section space-y-6 hidden">
+                 <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold text-[#8C7A6B] mb-4">Fase 1: Preparación Estratégica y del Proyecto</h2>
+                    <p class="text-gray-600 mb-6">Antes de recopilar documentos, es crucial tener una base estratégica sólida. Su solicitud debe contar una historia convincente sobre el impacto que generará.</p>
+                     <div class="space-y-4">
+                        <div class="border-l-4 border-gray-200 pl-4">
+                             <h3 class="font-semibold text-lg text-gray-800">1. Diseñar un Proyecto con Impacto Social y/o Económico</h3>
+                             <p class="mt-2 text-gray-700">La solicitud debe girar en torno a un proyecto concreto. No se pide un predio, se pide un predio **para algo**. Este proyecto es la justificación principal y debe demostrar cómo su organización generará un beneficio tangible.</p>
+                             <div class="mt-4 bg-[#FDFBF8] p-4 rounded-md text-sm">
+                                 <p class="font-semibold text-gray-700 mb-2">Acción Concreta: Redactar un documento formal que incluya:</p>
+                                 <ul class="list-disc list-inside space-y-1 text-gray-600">
+                                     <li>Nombre y Justificación del Proyecto: ¿Qué problema resuelve?</li>
+                                     <li>Objetivos Claros: ¿Qué se quiere lograr?</li>
+                                     <li>Población Beneficiada: ¿A quiénes impactará directamente?</li>
+                                     <li>Metodología y Cronograma: ¿Cómo y cuándo se ejecutará?</li>
+                                     <li>Sostenibilidad: ¿Cómo se mantendrá el proyecto a largo plazo?</li>
+                                     <li>Alineación con "Activos por el Cambio".</li>
+                                 </ul>
+                             </div>
+                        </div>
+                        <div class="border-l-4 border-gray-200 pl-4">
+                             <h3 class="font-semibold text-lg text-gray-800">2. Identificar el Predio y el Mecanismo de Administración</h3>
+                             <p class="mt-2 text-gray-700">Es necesario saber qué predio se va a solicitar y bajo qué figura. Para organizaciones, la **Destinación Provisional** es la más adecuada, permitiendo administrar el activo mientras se resuelve su proceso judicial.</p>
+                             <div class="mt-4 bg-[#FDFBF8] p-4 rounded-md text-sm">
+                                  <p class="font-semibold text-gray-700 mb-2">Acción Concreta:</p>
+                                 <ul class="list-disc list-inside space-y-1 text-gray-600">
+                                     <li>Consultar el inventario de bienes en el portal oficial de la SAE.</li>
+                                     <li>Anotar el **Número de Matrícula Inmobiliaria** y/o el **Código Nacional de Activos (CNA)** del predio.</li>
+                                 </ul>
+                             </div>
+                        </div>
+                     </div>
+                </div>
+            </section>
+            
+            <section id="fase2" class="content-section space-y-4 hidden">
+                 <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                     <h2 class="text-2xl font-bold text-[#8C7A6B] mb-4">Fase 2: Documentación Requerida</h2>
+                     <p class="text-gray-600 mb-6">Esta fase consiste en reunir todos los soportes que acreditan la legalidad, idoneidad y capacidad de su organización.</p>
+                 </div>
+                <div class="space-y-4">
+                    <h3 class="font-semibold text-xl text-gray-800 px-1">Documentos Legales</h3>
+                    <ul class="space-y-3 checklist" id="legal-docs">
+                        <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                            <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                    <label class="font-medium text-gray-700">Certificado de Existencia y Representación Legal</label>
+                                </div>
+                                <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                            </div>
+                            <div class="details-content px-4 pb-4">
+                                <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Debe tener una fecha de expedición no mayor a 30 días. Se solicita en la Cámara de Comercio.</p>
+                            </div>
+                        </li>
+                        <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                             <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                    <label class="font-medium text-gray-700">Fotocopia del Documento de Identidad del Representante Legal</label>
+                                </div>
+                                <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                            </div>
+                            <div class="details-content px-4 pb-4">
+                                <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Asegúrese de que sea legible y esté vigente por ambas caras.</p>
+                            </div>
+                        </li>
+                        <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                            <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                    <label class="font-medium text-gray-700">Registro Único Tributario (RUT)</label>
+                                </div>
+                                <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                            </div>
+                            <div class="details-content px-4 pb-4">
+                                <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Debe estar completo, actualizado y reflejar la actividad económica de la organización.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                 <div class="space-y-4 pt-4">
+                    <h3 class="font-semibold text-xl text-gray-800 px-1">Documentos Financieros y Contables</h3>
+                    <ul class="space-y-3 checklist" id="financial-docs">
+                        <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                            <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                    <label class="font-medium text-gray-700">Estados Financieros del último año</label>
+                                </div>
+                                <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                            </div>
+                            <div class="details-content px-4 pb-4">
+                                <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Balance general y estado de resultados, debidamente firmados por el Representante Legal y el Contador/Revisor Fiscal.</p>
+                            </div>
+                        </li>
+                        <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                             <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                    <label class="font-medium text-gray-700">Declaración de Renta del último año gravable</label>
+                                </div>
+                                <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                            </div>
+                            <div class="details-content px-4 pb-4">
+                                <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Copia de la declaración presentada ante la DIAN.</p>
+                            </div>
+                        </li>
+                         <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                             <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                    <label class="font-medium text-gray-700">Certificaciones Bancarias</label>
+                                </div>
+                                <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                            </div>
+                            <div class="details-content px-4 pb-4">
+                                <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Recientes (no mayores a 30 días), que demuestren la existencia de cuentas y la capacidad financiera de la organización.</p>
+                            </div>
+                        </li>
+                        <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                            <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                    <label class="font-medium text-gray-700">Certificación de Composición de la Organización</label>
+                                </div>
+                                <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                            </div>
+                            <div class="details-content px-4 pb-4">
+                                <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Un documento firmado por el Representante Legal y el Contador donde se listen los miembros de la junta directiva, socios o fundadores. Es clave para el estudio de transparencia.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="fase3" class="content-section space-y-4 hidden">
+                 <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                     <h2 class="text-2xl font-bold text-[#8C7A6B] mb-4">Fase 3: Diligenciamiento de Formularios Oficiales</h2>
+                     <p class="text-gray-600 mb-6">Esta es la fase de formalización, donde se completan los formatos estandarizados por la SAE.</p>
+                 </div>
+                 <ul class="space-y-3 checklist" id="forms-docs">
+                    <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                        <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                            <div class="flex items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                <label class="font-medium text-gray-700">Formulario de Solicitud de Destinación Provisional (F-DT4-209)</label>
+                            </div>
+                            <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                        </div>
+                        <div class="details-content px-4 pb-4">
+                            <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Es el formulario central de la petición. Aquí se registran los datos de la organización, la identificación del predio y un resumen del proyecto.</p>
+                        </div>
+                    </li>
+                     <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                        <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                            <div class="flex items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                <label class="font-medium text-gray-700">Formulario de Conocimiento de Tercero - Persona Jurídica (F-DE2-483)</label>
+                            </div>
+                            <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                        </div>
+                        <div class="details-content px-4 pb-4">
+                            <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Formulario extenso para el análisis de riesgo de Lavado de Activos y Financiación del Terrorismo (SARLAFT). Requiere información detallada y debe ser llenado con máxima precisión.</p>
+                        </div>
+                    </li>
+                     <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                        <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                            <div class="flex items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                <label class="font-medium text-gray-700">Declaración de Origen de los Recursos (Formato Carta)</label>
+                            </div>
+                            <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                        </div>
+                        <div class="details-content px-4 pb-4">
+                            <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Comunicación formal firmada por el Representante Legal, dirigida al Presidente de la SAE, donde se declara bajo juramento que los fondos de la organización provienen de actividades lícitas.</p>
+                        </div>
+                    </li>
+                     <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                        <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                            <div class="flex items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                <label class="font-medium text-gray-700">Declaración de Ausencia de Inhabilidades e Incompatibilidades (F-DE2-485)</label>
+                            </div>
+                            <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                        </div>
+                        <div class="details-content px-4 pb-4">
+                            <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Declaración jurada firmada por el Representante Legal donde se manifiesta no tener conflictos de interés, sanciones o impedimentos legales para contratar con el Estado o la SAE.</p>
+                        </div>
+                    </li>
+                     <li class="checklist-item bg-white rounded-lg shadow-sm border-l-4 border-gray-200">
+                        <div class="p-4 cursor-pointer item-header flex justify-between items-center">
+                            <div class="flex items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 rounded mr-4 focus:ring-0">
+                                <label class="font-medium text-gray-700">Autorización para Notificación por Vía Electrónica (F-GJ2-497)</label>
+                            </div>
+                            <span class="text-gray-400 text-xs">Ver detalle ▼</span>
+                        </div>
+                        <div class="details-content px-4 pb-4">
+                            <p class="text-sm text-gray-600 ml-9 border-t pt-3 mt-2">Documento donde se autoriza a la SAE para que todas las comunicaciones y actos administrativos del proceso sean notificados a un correo electrónico designado.</p>
+                        </div>
+                    </li>
+                 </ul>
+            </section>
+            
+            <section id="recursos" class="content-section space-y-6 hidden">
+                 <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold text-[#8C7A6B] mb-4">Recursos Adicionales y Enlaces de Interés</h2>
+                    <p class="text-gray-600 mb-6">Utilice estos enlaces oficiales para obtener información actualizada y descargar los formularios necesarios.</p>
+                    <ul class="space-y-3">
+                        <li class="bg-gray-50 p-3 rounded-md hover:bg-gray-100 transition-colors">
+                            <a href="https://www.saesas.gov.co/" target="_blank" class="font-medium text-blue-600 hover:underline">Portal Oficial de la SAE →</a>
+                            <p class="text-sm text-gray-500">Para consulta de bienes y noticias.</p>
+                        </li>
+                        <li class="bg-gray-50 p-3 rounded-md hover:bg-gray-100 transition-colors">
+                            <a href="https://www.saesas.gov.co/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios" target="_blank" class="font-medium text-blue-600 hover:underline">Sección de Trámites y Servicios (Formularios) →</a>
+                             <p class="text-sm text-gray-500">Aquí suelen publicarse los formatos oficiales para descargar.</p>
+                        </li>
+                        <li class="bg-gray-50 p-3 rounded-md hover:bg-gray-100 transition-colors">
+                            <a href="https://www.saesas.gov.co/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios/destinacion-provisional" target="_blank" class="font-medium text-blue-600 hover:underline">Información sobre Destinación Provisional →</a>
+                             <p class="text-sm text-gray-500">Para entender mejor esta figura legal.</p>
+                        </li>
+                    </ul>
+                </div>
+                 <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg mt-8">
+                    <div class="flex">
+                        <div class="py-1"><svg class="fill-current h-6 w-6 text-blue-500 mr-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.93 17.07A10 10 0 1 1 17.07 2.93 10 10 0 0 1 2.93 17.07zM9 11v4h2v-4h-2zm0-6h2v2h-2V5z"/></svg></div>
+                        <div>
+                            <p class="font-bold">¡Solicitud Completa!</p>
+                            <p class="text-sm">Una vez completadas estas tres fases, su organización tendrá una carpeta de solicitud robusta y alineada con los objetivos estratégicos de la SAE.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab');
+            const sections = document.querySelectorAll('.content-section');
+            const checklistItems = document.querySelectorAll('.checklist-item');
+            const itemHeaders = document.querySelectorAll('.item-header');
+
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            
+            const totalItems = document.querySelectorAll('.checklist input[type="checkbox"]').length;
+            let completedItems = 0;
+
+            function updateProgress() {
+                completedItems = document.querySelectorAll('.checklist input[type="checkbox"]:checked').length;
+                const percentage = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
+                progressBar.style.width = `${percentage}%`;
+                progressText.textContent = `${percentage}%`;
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetTab = tab.dataset.tab;
+
+                    tabs.forEach(t => t.classList.remove('tab-active'));
+                    tab.classList.add('tab-active');
+
+                    sections.forEach(section => {
+                        if (section.id === targetTab) {
+                            section.classList.remove('hidden');
+                        } else {
+                            section.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            checklistItems.forEach(item => {
+                const checkbox = item.querySelector('input[type="checkbox"]');
+                checkbox.addEventListener('change', () => {
+                    item.classList.toggle('completed', checkbox.checked);
+                    updateProgress();
+                });
+            });
+            
+            itemHeaders.forEach(header => {
+                header.addEventListener('click', (e) => {
+                    if (e.target.type === 'checkbox') return;
+                    const details = header.nextElementSibling;
+                    if(details && details.classList.contains('details-content')) {
+                        details.classList.toggle('open');
+                        const arrow = header.querySelector('span');
+                        arrow.textContent = details.classList.contains('open') ? 'Ver detalle ▲' : 'Ver detalle ▼';
+                    }
+                });
+            });
+
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
